@@ -21,7 +21,7 @@ test('register, add income & expense, set a budget and see the dashboard update'
   await page.goto('/budgets');
   await page.getByRole('button', { name: /New budget/ }).click();
   await page.getByLabel('Name').fill('Monthly spending');
-  await page.getByLabel('Limit').fill('100');
+  await page.getByLabel('Limit', { exact: true }).fill('100');
   await page.getByRole('button', { name: 'Create budget' }).click();
   await expect(page.getByRole('heading', { name: 'Monthly spending' })).toBeVisible();
 

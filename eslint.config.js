@@ -8,7 +8,7 @@ export default [
   { ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', 'kubernetes/**', 'frontend/playwright-report/**'] },
   js.configs.recommended,
   {
-    files: ['shared/**/*.js', 'services/**/*.js', 'scripts/**/*.mjs', 'tests/**/*.mjs', '*.js'],
+    files: ['shared/**/*.js', 'services/**/*.js', '**/scripts/**/*.mjs', 'tests/**/*.mjs', '*.js'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.node } },
     plugins: { security },
     rules: {
