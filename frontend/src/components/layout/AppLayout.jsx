@@ -68,6 +68,9 @@ function Sidebar({ onNavigate }) {
           {label}
         </NavLink>
       ))}
+      <p className="mt-auto px-3 pt-4 text-xs text-slate-400 dark:text-slate-500">
+        v1.0.1 · deployed with Argo CD on k3s
+      </p>
     </nav>
   );
 }
