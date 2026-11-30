@@ -21,7 +21,7 @@ import {
 } from '../components/ui/index.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { useAppMutation, useCategories, useCurrencies } from '../hooks/useData.js';
+import { useAppMutation, useCategories } from '../hooks/useData.js';
 import { formatDate, formatMoney, todayIso } from '../lib/format.js';
 
 const CONFIG = {
@@ -66,12 +66,9 @@ const INVALIDATE = ['expenses', 'incomes', 'dashboard', 'analytics', 'budgets', 
 function TransactionForm({ kind, initial, onClose }) {
   const cfg = CONFIG[kind];
   const toast = useToast();
-  const { currency: baseCurrency } = useAuth();
   const { data: categories = [] } = useCategories(kind);
-  const { data: currencies = [] } = useCurrencies();
   const [form, setForm] = useState(() => ({
     amount: initial?.amount ?? '',
-    currency: initial?.currency ?? baseCurrency,
     categoryId: initial?.category?.id ?? '',
     description: initial?.description ?? '',
     party: initial?.[cfg.partyKey] ?? '',
@@ -120,7 +117,6 @@ function TransactionForm({ kind, initial, onClose }) {
     e.preventDefault();
     const body = {
       amount: Number(form.amount),
-      currency: form.currency,
       categoryId: form.categoryId || suggested?.id || undefined,
       description: form.description,
       [cfg.partyKey]: form.party || (initial ? null : undefined),
@@ -136,12 +132,7 @@ function TransactionForm({ kind, initial, onClose }) {
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <div className="grid grid-cols-3 gap-3">
-        <div className="col-span-2">
-          <Input label="Amount" type="number" inputMode="decimal" step="0.01" min="0.01" required value={form.amount} onChange={set('amount')} />
-        </div>
-        <Select label="Currency" value={form.currency} onChange={set('currency')} options={(currencies.length ? currencies : [{ code: baseCurrency }]).map((c) => ({ value: c.code, label: c.code }))} />
-      </div>
+      <Input label="Amount (Nu.)" type="number" inputMode="decimal" step="0.01" min="0.01" required value={form.amount} onChange={set('amount')} />
       <Input label="Description" required maxLength={255} value={form.description} onChange={set('description')} onBlur={suggest} />
       <div className="grid gap-3 sm:grid-cols-2">
         <div>

@@ -5,7 +5,7 @@ import { errorMessage } from '../api/client.js';
 import { recurringApi } from '../api/endpoints.js';
 import { Badge, Card, ConfirmDialog, EmptyState, ErrorState, Input, Modal, PageHeader, PageLoader, Select, Spinner, Tabs } from '../components/ui/index.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useAppMutation, useCategories, useCurrencies } from '../hooks/useData.js';
+import { useAppMutation, useCategories } from '../hooks/useData.js';
 import { formatDate, formatMoney, todayIso } from '../lib/format.js';
 
 const INVALIDATE = ['recurring', 'dashboard', 'expenses', 'incomes'];
@@ -19,10 +19,8 @@ const FREQUENCIES = [
 ];
 
 function RecurringForm({ onClose }) {
-  const { currency } = useAuth();
-  const [form, setForm] = useState({ type: 'expense', description: '', amount: '', currency, categoryId: '', merchant: '', frequency: 'monthly', intervalCount: 1, startDate: todayIso(), endDate: '' });
+  const [form, setForm] = useState({ type: 'expense', description: '', amount: '', categoryId: '', merchant: '', frequency: 'monthly', intervalCount: 1, startDate: todayIso(), endDate: '' });
   const { data: categories = [] } = useCategories(form.type);
-  const { data: currencies = [] } = useCurrencies();
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const save = useAppMutation(recurringApi.create, { success: 'Recurring transaction scheduled', invalidate: INVALIDATE, onSuccess: onClose });
   return (
@@ -42,12 +40,7 @@ function RecurringForm({ onClose }) {
     >
       <Tabs tabs={[{ value: 'expense', label: 'Expense' }, { value: 'income', label: 'Income' }]} value={form.type} onChange={(type) => setForm((f) => ({ ...f, type, categoryId: '' }))} />
       <Input label="Description" required maxLength={255} placeholder="e.g. Rent, Netflix, Salary" value={form.description} onChange={set('description')} />
-      <div className="grid grid-cols-3 gap-3">
-        <div className="col-span-2">
-          <Input label="Amount" type="number" min="0.01" step="0.01" required value={form.amount} onChange={set('amount')} />
-        </div>
-        <Select label="Currency" value={form.currency} onChange={set('currency')} options={(currencies.length ? currencies : [{ code: currency }]).map((c) => ({ value: c.code, label: c.code }))} />
-      </div>
+      <Input label="Amount (Nu.)" type="number" min="0.01" step="0.01" required value={form.amount} onChange={set('amount')} />
       <div className="grid gap-3 sm:grid-cols-2">
         <Select label="Category" value={form.categoryId} onChange={set('categoryId')} placeholder="Auto-categorize" options={categories.map((c) => ({ value: c.id, label: c.name }))} />
         <Input label={form.type === 'expense' ? 'Merchant' : 'Payer'} maxLength={120} value={form.merchant} onChange={set('merchant')} />

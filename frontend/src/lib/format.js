@@ -1,17 +1,15 @@
-export function formatMoney(amount, currency = 'USD', { compact = false, signed = false } = {}) {
-  const value = Number(amount ?? 0);
-  try {
-    const text = new Intl.NumberFormat(undefined, {
-      style: 'currency',
-      currency,
-      notation: compact ? 'compact' : 'standard',
-      maximumFractionDigits: compact ? 1 : 2,
-      signDisplay: signed ? 'exceptZero' : 'auto',
-    }).format(value);
-    return text;
-  } catch {
-    return `${value.toFixed(2)} ${currency}`;
-  }
+// SpendWise shows a single currency: Bhutanese ngultrum (BTN), written "Nu.".
+// The second argument is kept so existing callers still work, but it is ignored.
+export const CURRENCY_SYMBOL = 'Nu.';
+
+const fullFormat = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const compactFormat = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 });
+
+export function formatMoney(amount, _currency, { compact = false, signed = false } = {}) {
+  const value = Number(amount ?? 0) || 0;
+  const number = (compact ? compactFormat : fullFormat).format(Math.abs(value));
+  const sign = value < 0 ? '-' : signed && value > 0 ? '+' : '';
+  return `${sign}${CURRENCY_SYMBOL} ${number}`;
 }
 
 export function formatDate(date, opts = { day: 'numeric', month: 'short', year: 'numeric' }) {

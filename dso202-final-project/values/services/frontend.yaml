@@ -2,7 +2,7 @@
 # shared chart; it has no database and no back-end connections.
 image:
   repository: khemraj9815/frontend
-  tag: v1.0.1
+  tag: v1.1.0
 port: 8080
 database: ""
 platformEnv: false

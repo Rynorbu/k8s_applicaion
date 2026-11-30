@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { errorMessage } from '../api/client.js';
-import { categoriesApi, currencyApi } from '../api/endpoints.js';
+import { categoriesApi } from '../api/endpoints.js';
 import { useToast } from '../context/ToastContext.jsx';
 
 export function useCategories(type) {
@@ -9,10 +9,6 @@ export function useCategories(type) {
     queryFn: () => categoriesApi.list(type ? { type } : {}).then((r) => r.data),
     staleTime: 5 * 60_000,
   });
-}
-
-export function useCurrencies() {
-  return useQuery({ queryKey: ['currencies'], queryFn: () => currencyApi.list().then((r) => r.data), staleTime: 60 * 60_000 });
 }
 
 /**

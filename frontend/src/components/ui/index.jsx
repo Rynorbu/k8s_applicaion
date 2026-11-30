@@ -282,7 +282,7 @@ export function Tabs({ tabs, value, onChange }) {
           onClick={() => onChange(t.value)}
           className={clsx(
             'rounded-md px-3 py-1.5 text-sm font-medium transition',
-            value === t.value ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+            value === t.value ? 'bg-brand-600 text-white dark:text-slate-900' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
           )}
         >
           {t.label}

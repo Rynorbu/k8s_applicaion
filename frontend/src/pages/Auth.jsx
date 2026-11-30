@@ -16,17 +16,17 @@ export const PASSWORD_RULES = [
 function AuthShell({ title, subtitle, children, footer }) {
   return (
     <div className="flex min-h-screen">
-      <div className="hidden flex-1 flex-col justify-between bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-500 p-12 text-white lg:flex">
+      <div className="hidden flex-1 flex-col justify-between bg-gradient-to-br from-black via-zinc-900 to-zinc-800 p-12 text-white lg:flex">
         <div className="flex items-center gap-2">
           <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-lg ring-2 ring-white/30" />
           <span className="text-xl font-bold">SpendWise</span>
         </div>
         <div>
-          <h2 className="text-4xl font-bold leading-tight">Take control of every dollar.</h2>
-          <p className="mt-4 max-w-md text-lg text-indigo-100">
+          <h2 className="text-4xl font-bold leading-tight">Take control of every ngultrum.</h2>
+          <p className="mt-4 max-w-md text-lg text-zinc-300">
             Track spending, plan budgets, reach savings goals and get AI-powered insights — all in one place.
           </p>
-          <ul className="mt-8 space-y-3 text-indigo-100">
+          <ul className="mt-8 space-y-3 text-zinc-300">
             {['Budgets with real-time warnings', 'Recurring transactions on autopilot', 'Anomaly detection & forecasts', 'PDF, CSV & Excel reports'].map((f) => (
               <li key={f} className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5" aria-hidden /> {f}
@@ -34,7 +34,7 @@ function AuthShell({ title, subtitle, children, footer }) {
             ))}
           </ul>
         </div>
-        <p className="text-sm text-indigo-200">© {new Date().getFullYear()} SpendWise</p>
+        <p className="text-sm text-zinc-400">© {new Date().getFullYear()} SpendWise</p>
       </div>
       <div className="flex flex-1 items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">

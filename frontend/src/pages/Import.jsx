@@ -112,7 +112,7 @@ export default function Import() {
               ['description', 'Recommended'],
               ['type', 'expense / income (optional)'],
               ['category', 'Matched by name, else auto'],
-              ['currency', 'ISO code, e.g. USD'],
+              ['currency', 'Leave blank: amounts are in Nu.'],
               ['merchant', 'Merchant or payer'],
               ['debit / credit', 'Bank statement style'],
             ].map(([c, d]) => (

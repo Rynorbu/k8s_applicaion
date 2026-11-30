@@ -51,7 +51,7 @@ export function AuthProvider({ children }) {
       user,
       profile,
       status,
-      currency: profile?.baseCurrency ?? 'USD',
+      currency: 'BTN',
       isAdmin: user?.roles?.includes('admin') ?? false,
       login: async (credentials) => startSession(await authApi.login(credentials)),
       register: async (body) => startSession(await authApi.register(body)),
