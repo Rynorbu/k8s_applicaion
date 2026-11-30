@@ -6,7 +6,7 @@ image:
 port: 8080
 database: ""
 platformEnv: false
-replicaCount: 3
+replicaCount: 2
 env:
   GATEWAY_UPSTREAM: api-gateway:8080
 health:
